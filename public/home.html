@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MeetRix - Home</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  
+  <style>
+    /* Override the global centering to allow a top-navbar layout */
+    body {
+      display: block;
+      height: auto;
+      padding: 20px;
+      align-items: flex-start;
+    }
+
+    .navbar {
+      border-radius: 16px;
+      margin-bottom: 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .container {
+      max-width: 1200px; /* wider for dashboard view */
+    }
+
+    /* Two-column dashboard layout */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 24px;
+      align-items: flex-start;
+    }
+
+    .dashboard-card {
+      margin: 0;
+    }
+
+    .welcome-text {
+      margin-bottom: 12px;
+      color: #718096;
+      font-size: 0.95rem;
+    }
+
+    .location-section {
+      padding: 0;
+      border: none;
+      background: transparent;
+      margin: 0;
+    }
+
+    .location-inner {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      margin-top: 16px;
+    }
+
+    .manual-location-form {
+      margin-top: 16px;
+    }
+
+    .actions-card-title {
+      margin-top: 0;
+      margin-bottom: 8px;
+    }
+
+    .actions-description {
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+      color: #718096;
+    }
+
+    .actions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .actions-list .btn {
+      width: 100%;
+      margin: 0;
+      justify-content: center;
+      text-align: center;
+    }
+
+    @media (max-width: 800px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body data-page="home">
+
+  <div class="navbar">
+    <h2>MeetRix</h2>
+    <div class="nav-right">
+      <span id="username-display">User</span>
+      <button id="logout-btn" class="btn btn-secondary btn-sm">Logout</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="dashboard-grid">
+      <!-- LEFT TILE: Welcome + Location -->
+      <div class="card dashboard-card">
+        <h1>Welcome!</h1>
+        <p class="welcome-text">
+          Plan trips with your friends by finding the perfect meeting point between everyone.
+        </p>
+
+        <div class="location-section">
+          <h3>Your Location</h3>
+
+          <!-- Status Messages -->
+          <div id="location-status" class="message"></div>
+
+          <div class="location-inner">
+            <button id="get-location-btn" class="btn btn-primary btn-large">
+              <span style="margin-right: 8px;">📍</span> Update Location (Auto)
+            </button>
+
+            <div id="manual-location" class="manual-location-form">
+              <h4>Or enter manually:</h4>
+              <form id="manual-location-form">
+                <div class="form-row">
+                  <div class="form-group flex-grow">
+                    <label for="manual-lat">Latitude</label>
+                    <input
+                      type="number"
+                      id="manual-lat"
+                      step="any"
+                      min="-90"
+                      max="90"
+                      required
+                      placeholder="e.g. 40.7128"
+                    >
+                  </div>
+                  <div class="form-group flex-grow">
+                    <label for="manual-lng">Longitude</label>
+                    <input
+                      type="number"
+                      id="manual-lng"
+                      step="any"
+                      min="-180"
+                      max="180"
+                      required
+                      placeholder="e.g. -74.0060"
+                    >
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-secondary" style="width: 100%;">
+                  Set Location
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT TILE: Actions (Manage Friends / Plan Trip) -->
+      <div class="card dashboard-card">
+        <h2 class="actions-card-title">Next Steps</h2>
+        <p class="actions-description">
+          Once your location is set, manage your friends and plan a trip with a common meeting point.
+        </p>
+
+        <div class="actions-list">
+          <a
+            href="/friends"
+            class="btn btn-primary btn-large"
+            style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"
+          >
+            Manage Friends
+          </a>
+
+          <a
+            href="/trip"
+            class="btn btn-primary btn-large"
+            style="background: linear-gradient(135deg, #2af598 0%, #009efd 100%);"
+          >
+            Plan a Trip
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

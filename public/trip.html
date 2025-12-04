@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MeetRix - Plan Trip</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+
+  <style>
+    /* Dashboard Layout Overrides */
+    body {
+      display: block;
+      height: auto;
+      padding-bottom: 40px;
+    }
+    
+    .navbar {
+      border-radius: 0 0 16px 16px;
+      margin: 0 0 30px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .container {
+      max-width: 1450px;
+    }
+
+    /* Trip grid layout */
+    .trip-grid {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .trip-grid.multi-column {
+      display: grid;
+      grid-template-columns: 1.1fr 1.1fr 1.2fr;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .trip-card {
+      margin: 0;
+    }
+
+    /* Friends selection box styling */
+    .friends-selection {
+      background: #f8fafc;
+      padding: 25px;
+      border-radius: 12px;
+      margin-top: 20px;
+      margin-bottom: 30px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .friends-selection h3 {
+      margin-top: 0;
+      color: #4a5568;
+    }
+
+    /* Results tile inner styling */
+    .trip-results {
+      margin-top: 10px;
+    }
+
+    /* Map section styling */
+    .map-section {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    #map-frame {
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+
+    @media (max-width: 900px) {
+      .trip-grid.multi-column {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body data-page="trip">
+
+  <div class="navbar">
+    <h2>MeetRix</h2>
+    <div class="nav-right">
+      <a href="/home" class="btn btn-secondary btn-sm" style="text-decoration: none;">Home</a>
+      <button id="logout-btn" class="btn btn-secondary btn-sm">Logout</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- This grid will switch from stacked -> 3 columns -->
+    <div id="trip-grid" class="trip-grid">
+
+      <!-- LEFT TILE: Planning UI -->
+      <div class="card trip-card" id="planning-card">
+        <h1>Plan a Trip</h1>
+
+        <div class="trip-planning-section">
+          <p class="info-text">
+            Select friends to include in the trip. You are automatically included.
+          </p>
+
+          <div id="friends-selection-message" class="message"></div>
+
+          <div id="friends-selection" class="friends-selection">
+            <h3>Select Friends:</h3>
+            <div id="friends-checkboxes">
+              <!-- Dynamic content goes here -->
+            </div>
+          </div>
+
+          <button id="plan-trip-btn" class="btn btn-primary btn-large">
+            <span style="margin-right: 5px;">✈️</span> Calculate Meeting Point
+          </button>
+        </div>
+      </div>
+
+      <!-- MIDDLE TILE: Participants & Distances (hidden until calculated) -->
+      <div class="card trip-card" id="results-card" style="display: none;">
+        <h2>Participants & Distances</h2>
+        <div id="trip-results" class="trip-results">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+
+      <!-- RIGHT TILE: Map (hidden until calculated) -->
+      <div class="card trip-card" id="map-card" style="display: none;">
+        <h2>Meeting Point on Map</h2>
+        <div id="map-section" class="map-section" style="display: none;">
+          <iframe
+            id="map-frame"
+            width="100%"
+            height="400"
+            style="border:0;"
+            loading="lazy"
+            allowfullscreen=""
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

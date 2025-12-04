@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MeetRix - Friends</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+
+  <style>
+    /* Dashboard Layout Overrides */
+    body {
+      display: block;
+      height: auto;
+      padding-bottom: 40px;
+    }
+    
+    .navbar {
+      border-radius: 0 0 16px 16px;
+      margin: 0 0 30px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .container {
+      max-width: 800px;
+    }
+    
+    /* Specific styles for the Add Friend input area */
+    .add-friend-section {
+      background: #f8fafc;
+      padding: 25px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .add-friend-section h3 {
+      margin-top: 0;
+      color: #4a5568;
+    }
+  </style>
+</head>
+<body data-page="friends">
+
+  <div class="navbar">
+    <h2>MeetRix</h2>
+    <div class="nav-right">
+      <a href="/home" class="btn btn-secondary btn-sm" style="text-decoration: none;">Home</a>
+      <button id="logout-btn" class="btn btn-secondary btn-sm">Logout</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="card">
+      <h1>Manage Friends</h1>
+
+      <div class="add-friend-section">
+        <h3>Add Friend</h3>
+        <form id="add-friend-form">
+          <div class="form-row">
+            <div class="form-group flex-grow" style="margin-bottom: 0;">
+              <input type="text" id="friend-username" placeholder="Enter friend's username to add" required>
+            </div>
+            <button type="submit" class="btn btn-primary">
+              <span>+</span> Add Friend
+            </button>
+          </div>
+        </form>
+        <div id="add-friend-message" class="message"></div>
+      </div>
+
+      <div class="friends-list-section">
+        <h3>Your Friends</h3>
+        <div id="friends-list-message" class="message"></div>
+        
+        <!-- The JS populates this list. The CSS class .friends-list in styles.css handles the look -->
+        <ul id="friends-list" class="friends-list">
+          <!-- Example placeholder item to show design (will be cleared by JS) -->
+          <!-- 
+          <li>
+            <div class="friend-info">
+              <div class="friend-name">Loading friends...</div>
+            </div>
+          </li> 
+          -->
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>
