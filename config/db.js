@@ -1,3 +1,5 @@
+//MongoDB connection logic
+//connecting with Mongoose, handling connection events/errors and exporting the connection or helper functions
 const mongoose = require('mongoose');
 
 const connectDB = async () => {
